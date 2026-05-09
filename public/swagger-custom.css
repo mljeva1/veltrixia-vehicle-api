@@ -1,0 +1,1052 @@
+﻿/*
+ * Vehicle Data API — Swagger UI theme modelled after petstore.swagger.io.
+ *
+ * Design language: standard Swagger UI — white page, method-coloured
+ * operation rows and badges, flat layout, exactly as seen on the Petstore.
+ *
+ * Custom elements kept:
+ *  - header branding (logo-wordmark / logo-badge) via blade override
+ *  - plan-limits Markdown tables
+ *  - centred Execute button
+ *
+ * Specificity anchor: #swagger-ui.api-platform (matches style.css)
+ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ROOT TOKENS  (Petstore palette + project brand for accents)
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+    /* Petstore standard method colours */
+    --sw-get:    #61affe;
+    --sw-post:   #49cc90;
+    --sw-put:    #fca130;
+    --sw-delete: #f93e3e;
+    --sw-patch:  #50e3c2;
+    --sw-head:   #9012fe;
+
+    /* Petstore page palette */
+    --sw-bg:      #fafafa;
+    --sw-surface: #ffffff;
+    --sw-border:  #d9d9d9;
+    --sw-text:    #3b4151;
+    --sw-muted:   #6b7280;
+
+    /* Project brand (used for header + Authorize + focus rings) */
+    --brand:      #3caab5;
+    --brand-dark: #288690;
+
+    --radius: 4px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   GLOBAL PAGE  – off-white Petstore body
+   ═══════════════════════════════════════════════════════════════════════════ */
+body {
+    background: var(--sw-bg) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   HEADER  – dark topbar, project wordmark/badge
+   ═══════════════════════════════════════════════════════════════════════════ */
+header::before {
+    background: #1b1b1b !important;
+    box-shadow: none !important;
+}
+
+header #logo {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    text-decoration: none !important;
+    left: 36px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+}
+
+.logo-wordmark {
+    font-family: 'Titillium Web', 'Open Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0;
+}
+
+.logo-badge {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--brand);
+    background: rgba(60,170,181,.15);
+    border: 1px solid rgba(60,170,181,.4);
+    border-radius: 3px;
+    padding: 2px 7px;
+    line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   INFORMATION BLOCK  – white, clean, Petstore-style
+   ═══════════════════════════════════════════════════════════════════════════ */
+#swagger-ui.api-platform .information-container.wrapper {
+    background: var(--sw-surface) !important;
+    border-bottom: 1px solid var(--sw-border) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+#swagger-ui.api-platform .info {
+    padding: 20px 30px 30px !important;
+    margin: 50px 0 0 !important;
+}
+
+#swagger-ui.api-platform .info .title {
+    color: var(--sw-text) !important;
+    font-family: 'Titillium Web', 'Open Sans', sans-serif;
+    font-size: 36px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+}
+
+#swagger-ui.api-platform .info .title small pre {
+    font-size: 10px !important;
+    background: #89bf04 !important;
+    border: none !important;
+    color: #fff !important;
+    border-radius: 57px !important;
+    padding: 2px 8px !important;
+    vertical-align: middle !important;
+}
+
+#swagger-ui.api-platform .info p,
+#swagger-ui.api-platform .info li {
+    color: var(--sw-text) !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+}
+
+#swagger-ui.api-platform .info a {
+    color: var(--brand) !important;
+    text-decoration: none !important;
+}
+
+#swagger-ui.api-platform .info a:hover {
+    color: var(--brand-dark) !important;
+    text-decoration: underline !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SCHEME / AUTHORIZE BAR  – light Petstore bar
+   ═══════════════════════════════════════════════════════════════════════════ */
+#swagger-ui.api-platform .scheme-container {
+    background: var(--sw-surface) !important;
+    border-bottom: 1px solid var(--sw-border) !important;
+    box-shadow: 0 1px 2px rgba(0,0,0,.06) !important;
+    padding: 12px 0 !important;
+}
+
+/* Authorize button – Petstore green outline */
+#swagger-ui.api-platform .btn.authorize {
+    background: transparent !important;
+    border: 1px solid #49cc90 !important;
+    color: #49cc90 !important;
+    border-radius: var(--radius) !important;
+    font-weight: 700 !important;
+    font-size: 14px !important;
+    padding: 8px 23px !important;
+    box-shadow: none !important;
+    transition: background .15s, color .15s !important;
+}
+
+#swagger-ui.api-platform .btn.authorize svg {
+    fill: #49cc90 !important;
+}
+
+#swagger-ui.api-platform .btn.authorize:hover {
+    background: rgba(73,204,144,.1) !important;
+    border-color: #49cc90 !important;
+    color: #49cc90 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TAG GROUP HEADERS  – Petstore flat style
+   ═══════════════════════════════════════════════════════════════════════════ */
+#swagger-ui.api-platform .opblock-tag {
+    font-family: 'Titillium Web', 'Open Sans', sans-serif;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    color: var(--sw-text) !important;
+    padding: 10px 20px 10px 10px !important;
+    margin: 0 0 5px !important;
+    border-bottom: 1px solid rgba(59,65,81,.3) !important;
+    border-radius: 0 !important;
+    letter-spacing: 0;
+    cursor: pointer;
+    transition: background .15s !important;
+}
+
+#swagger-ui.api-platform .opblock-tag:hover {
+    background: rgba(0,0,0,.02) !important;
+    transform: none !important;
+}
+
+#swagger-ui.api-platform .opblock-tag small {
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    color: var(--sw-muted) !important;
+    padding-left: 10px !important;
+    font-family: 'Open Sans', sans-serif;
+    font-style: italic;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   OPERATION BLOCKS  – Petstore flat rows with method tints
+   ═══════════════════════════════════════════════════════════════════════════ */
+#swagger-ui.api-platform .opblock {
+    border-radius: var(--radius) !important;
+    box-shadow: none !important;
+    border: 1px solid transparent !important;
+    margin: 0 0 5px !important;
+    overflow: hidden !important;
+    transition: none !important;
+}
+
+#swagger-ui.api-platform .opblock-summary {
+    align-items: center !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
+/* Method badge – Petstore style, no radius extremes */
+#swagger-ui.api-platform .opblock-summary-method {
+    min-width: 80px !important;
+    width: 80px !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0 !important;
+    border-radius: var(--radius) !important;
+    text-align: center !important;
+    padding: 6px 0 !important;
+    margin: 7px !important;
+    flex-shrink: 0 !important;
+    font-family: 'Titillium Web', 'Open Sans', sans-serif;
+    text-shadow: 0 1px 0 rgba(0,0,0,.1) !important;
+}
+
+#swagger-ui.api-platform .opblock-summary-path {
+    font-family: 'Source Code Pro', monospace !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    padding: 0 10px !important;
+    color: var(--sw-text) !important;
+    word-break: break-all;
+}
+
+#swagger-ui.api-platform .opblock-summary-path .url {
+    color: var(--sw-text) !important;
+}
+
+#swagger-ui.api-platform .opblock-summary-description {
+    font-size: 13px !important;
+    font-style: italic !important;
+    color: var(--sw-muted) !important;
+    padding: 0 20px 0 0 !important;
+    flex: 1 !important;
+}
+
+/* ── GET ──────────────────────────────────────────────────────────────────── */
+#swagger-ui.api-platform .opblock.opblock-get {
+    background: rgba(97,175,254,.1) !important;
+    border-color: #61affe !important;
+}
+
+#swagger-ui.api-platform .opblock.opblock-get .opblock-summary {
+    border-color: #61affe !important;
+}
+
+#swagger-ui.api-platform .opblock.opblock-get .opblock-summary-method {
+    background: #61affe !important;
+}
+
+/* ── POST ─────────────────────────────────────────────────────────────────── */
+#swagger-ui.api-platform .opblock.opblock-post {
+    background: rgba(73,204,144,.1) !important;
+    border-color: #49cc90 !important;
+}
+
+#swagger-ui.api-platform .opblock.opblock-post .opblock-summary {
+    border-color: #49cc90 !important;
+}
+
+#swagger-ui.api-platform .opblock.opblock-post .opblock-summary-method {
+    background: #49cc90 !important;
+}
+
+/* ── PUT ──────────────────────────────────────────────────────────────────── */
+#swagger-ui.api-platform .opblock.opblock-put {
+    background: rgba(252,161,48,.1) !important;
+    border-color: #fca130 !important;
+}
+
+#swagger-ui.api-platform .opblock.opblock-put .opblock-summary {
+    border-color: #fca130 !important;
+}
+
+#swagger-ui.api-platform .opblock.opblock-put .opblock-summary-method {
+    background: #fca130 !important;
+}
+
+/* ── DELETE ───────────────────────────────────────────────────────────────── */
+#swagger-ui.api-platform .opblock.opblock-delete {
+    background: rgba(249,62,62,.1) !important;
+    border-color: #f93e3e !important;
+}
+
+#swagger-ui.api-platform .opblock.opblock-delete .opblock-summary {
+    border-color: #f93e3e !important;
+}
+
+#swagger-ui.api-platform .opblock.opblock-delete .opblock-summary-method {
+    background: #f93e3e !important;
+}
+
+/* ── PATCH ────────────────────────────────────────────────────────────────── */
+#swagger-ui.api-platform .opblock.opblock-patch {
+    background: rgba(80,227,194,.1) !important;
+    border-color: #50e3c2 !important;
+}
+
+#swagger-ui.api-platform .opblock.opblock-patch .opblock-summary {
+    border-color: #50e3c2 !important;
+}
+
+#swagger-ui.api-platform .opblock.opblock-patch .opblock-summary-method {
+    background: #50e3c2 !important;
+}
+
+/* ── HEAD ─────────────────────────────────────────────────────────────────── */
+#swagger-ui.api-platform .opblock.opblock-head {
+    background: rgba(144,18,254,.1) !important;
+    border-color: #9012fe !important;
+}
+
+#swagger-ui.api-platform .opblock.opblock-head .opblock-summary-method {
+    background: #9012fe !important;
+}
+
+/* Section headers inside expanded block – Petstore light grey */
+#swagger-ui.api-platform .opblock-section-header {
+    background: #f7f7f7 !important;
+    border-bottom: 1px solid rgba(59,65,81,.2) !important;
+    padding: 8px 20px !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    min-height: 40px !important;
+    align-items: center !important;
+}
+
+#swagger-ui.api-platform .opblock-section-header h4 {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    font-family: 'Titillium Web', 'Open Sans', sans-serif;
+    color: var(--sw-text) !important;
+    margin: 0 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PARAMETERS TABLE  – Petstore clean typography
+   ═══════════════════════════════════════════════════════════════════════════ */
+#swagger-ui.api-platform .parameter__name {
+    font-family: 'Titillium Web', 'Open Sans', sans-serif;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: var(--sw-text) !important;
+}
+
+#swagger-ui.api-platform .parameter__name.required::after {
+    font-size: 10px !important;
+    color: #f93e3e !important;
+}
+
+#swagger-ui.api-platform .parameter__type {
+    font-size: 12px !important;
+    color: #3b4151 !important;
+    font-weight: 400 !important;
+    font-style: italic;
+}
+
+#swagger-ui.api-platform .parameter__in {
+    font-size: 12px !important;
+    color: var(--sw-muted) !important;
+    font-style: italic !important;
+    font-weight: 400 !important;
+}
+
+#swagger-ui.api-platform .parameters-col_description p,
+#swagger-ui.api-platform .parameters-col_description .markdown p {
+    font-size: 14px !important;
+    color: var(--sw-text) !important;
+    line-height: 1.5 !important;
+    margin: 4px 0 0 !important;
+}
+
+#swagger-ui.api-platform table.parameters thead tr th {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    font-family: 'Titillium Web', 'Open Sans', sans-serif;
+    color: var(--sw-text) !important;
+    border-bottom: 1px solid rgba(59,65,81,.2) !important;
+    padding: 12px 16px !important;
+    background: transparent !important;
+    text-align: left !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+#swagger-ui.api-platform table.parameters tbody tr td {
+    padding: 10px 16px !important;
+    border-bottom: 1px solid rgba(59,65,81,.1) !important;
+    vertical-align: top !important;
+}
+
+#swagger-ui.api-platform table.parameters tbody tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   INPUT FIELDS  – Petstore simple borders
+   ═══════════════════════════════════════════════════════════════════════════ */
+#swagger-ui.api-platform input[type="text"],
+#swagger-ui.api-platform input[type="email"],
+#swagger-ui.api-platform input[type="password"],
+#swagger-ui.api-platform input[type="number"],
+#swagger-ui.api-platform textarea {
+    border: 1px solid var(--sw-border) !important;
+    border-radius: var(--radius) !important;
+    background: var(--sw-surface) !important;
+    color: var(--sw-text) !important;
+    font-size: 14px !important;
+    padding: 8px 10px !important;
+    box-shadow: none !important;
+    outline: none !important;
+    transition: border-color .15s !important;
+}
+
+#swagger-ui.api-platform input[type="text"]:focus,
+#swagger-ui.api-platform input[type="email"]:focus,
+#swagger-ui.api-platform input[type="password"]:focus,
+#swagger-ui.api-platform input[type="number"]:focus,
+#swagger-ui.api-platform textarea:focus {
+    border-color: var(--brand) !important;
+    box-shadow: 0 0 0 3px rgba(60,170,181,.15) !important;
+}
+
+#swagger-ui.api-platform select {
+    border: 1px solid var(--sw-border) !important;
+    border-radius: var(--radius) !important;
+    background: var(--sw-surface) !important;
+    color: var(--sw-text) !important;
+    font-size: 14px !important;
+    padding: 6px 10px !important;
+    outline: none !important;
+    transition: border-color .15s !important;
+}
+
+#swagger-ui.api-platform select:focus {
+    border-color: var(--brand) !important;
+    box-shadow: 0 0 0 3px rgba(60,170,181,.15) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   EXECUTE WRAPPER + BUTTONS  – centred, Petstore-navy Execute
+   ═══════════════════════════════════════════════════════════════════════════ */
+#swagger-ui.api-platform .execute-wrapper,
+.swagger-ui .execute-wrapper {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 20px 0 16px !important;
+}
+
+/* Execute button – Petstore exact match */
+#swagger-ui.api-platform .btn.execute,
+.swagger-ui .btn.execute {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 8px 40px !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    font-family: 'Titillium Web', 'Open Sans', sans-serif;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    background-color: #4990e2 !important;
+    background-image: none !important;
+    border: 2px solid #4990e2 !important;
+    border-radius: 4px !important;
+    color: #fff !important;
+    box-shadow: none !important;
+    transition: background-color .15s ease, border-color .15s ease !important;
+    animation: none !important;
+    cursor: pointer !important;
+    outline: none !important;
+}
+
+#swagger-ui.api-platform .btn.execute:hover,
+.swagger-ui .btn.execute:hover {
+    background-color: #3d80d2 !important;
+    background-image: none !important;
+    border-color: #3d80d2 !important;
+    filter: none !important;
+    transform: none !important;
+    box-shadow: none !important;
+    color: #fff !important;
+}
+
+#swagger-ui.api-platform .btn.execute:active,
+.swagger-ui .btn.execute:active {
+    background-color: #3070c0 !important;
+    background-image: none !important;
+    border-color: #3070c0 !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Cancel button – Petstore transparent red outline */
+#swagger-ui.api-platform .btn.cancel,
+.swagger-ui .btn.cancel {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 8px 20px !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    font-family: 'Titillium Web', 'Open Sans', sans-serif;
+    text-transform: uppercase !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: 1px solid #f93e3e !important;
+    border-radius: 4px !important;
+    color: #f93e3e !important;
+    box-shadow: none !important;
+    transition: background .15s !important;
+    cursor: pointer !important;
+}
+
+#swagger-ui.api-platform .btn.cancel:hover,
+.swagger-ui .btn.cancel:hover {
+    background: rgba(249,62,62,.08) !important;
+}
+
+/* Generic btn normalisation */
+#swagger-ui.api-platform .btn {
+    border-radius: var(--radius) !important;
+    font-size: 14px !important;
+    font-family: 'Titillium Web', 'Open Sans', sans-serif;
+    transition: background .15s, border-color .15s, color .15s !important;
+    box-shadow: none !important;
+}
+
+#swagger-ui.api-platform .btn-group {
+    display: flex !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    max-width: none !important;
+    margin: 0 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSES SECTION
+   ═══════════════════════════════════════════════════════════════════════════ */
+#swagger-ui.api-platform .responses-inner {
+    padding: 10px 20px 20px !important;
+}
+
+#swagger-ui.api-platform .responses-inner h4,
+#swagger-ui.api-platform .responses-inner h5 {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    font-family: 'Titillium Web', 'Open Sans', sans-serif;
+    color: var(--sw-text) !important;
+    margin: 16px 0 8px !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+#swagger-ui.api-platform table.responses-table thead tr th {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    color: var(--sw-text) !important;
+    border-bottom: 1px solid rgba(59,65,81,.2) !important;
+    padding: 8px 10px !important;
+    text-align: left !important;
+}
+
+#swagger-ui.api-platform table.responses-table tbody tr td {
+    padding: 10px !important;
+    border-bottom: 1px solid rgba(59,65,81,.1) !important;
+    vertical-align: top !important;
+}
+
+#swagger-ui.api-platform table.responses-table tbody tr:last-child td {
+    border-bottom: none !important;
+}
+
+/* Code / response body – Petstore uses a light-ish microlight theme */
+#swagger-ui.api-platform .curl-command pre,
+#swagger-ui.api-platform .response-body pre,
+#swagger-ui.api-platform .body-param pre,
+#swagger-ui.api-platform .highlight-code pre,
+#swagger-ui.api-platform .microlight {
+    background: #3b4151 !important;
+    border-radius: var(--radius) !important;
+    border: none !important;
+    font-family: 'Source Code Pro', Consolas, monospace !important;
+    font-size: 12px !important;
+    line-height: 1.6 !important;
+    color: #f8f8f2 !important;
+    padding: 10px !important;
+    word-wrap: break-word !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   REQUEST BODY TEXTAREA
+   ═══════════════════════════════════════════════════════════════════════════ */
+#swagger-ui.api-platform .body-param textarea {
+    min-height: 140px !important;
+    font-family: 'Source Code Pro', Consolas, monospace !important;
+    font-size: 12px !important;
+    line-height: 1.6 !important;
+    background: var(--sw-surface) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MODELS / SCHEMAS  – Petstore accordion styling
+   ═══════════════════════════════════════════════════════════════════════════ */
+#swagger-ui.api-platform section.models,
+.swagger-ui section.models {
+    background: #fff !important;
+    border: 1px solid rgba(59,65,81,.3) !important;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+    margin: 30px 0 !important;
+    overflow: hidden !important;
+}
+
+#swagger-ui.api-platform section.models h4,
+#swagger-ui.api-platform section.models h5,
+.swagger-ui section.models h4,
+.swagger-ui section.models h5 {
+    font-family: 'Titillium Web', 'Open Sans', sans-serif;
+    font-size: 20px !important;
+    font-weight: 600 !important;
+    color: #3b4151 !important;
+    padding: 10px 20px !important;
+    margin: 0 !important;
+    border-bottom: 1px solid rgba(59,65,81,.3) !important;
+    background: #fff !important;
+    cursor: pointer;
+}
+
+#swagger-ui.api-platform section.models .model-container,
+.swagger-ui section.models .model-container {
+    border: 1px solid rgba(59,65,81,.2) !important;
+    border-radius: 4px !important;
+    margin: 8px 20px !important;
+    overflow: hidden !important;
+    background: #fff !important;
+}
+
+/* All elements inside models forced to light background */
+#swagger-ui.api-platform section.models .model-box,
+.swagger-ui section.models .model-box {
+    background: #fff !important;
+    padding: 10px !important;
+}
+
+#swagger-ui.api-platform section.models .model,
+.swagger-ui section.models .model {
+    background: #fff !important;
+    color: #3b4151 !important;
+}
+
+#swagger-ui.api-platform .model-toggle,
+.swagger-ui .model-toggle {
+    background: transparent !important;
+}
+
+#swagger-ui.api-platform .models-wrap,
+.swagger-ui .models-wrap {
+    background: #fff !important;
+}
+
+#swagger-ui.api-platform .model-title,
+.swagger-ui .model-title {
+    font-family: 'Source Code Pro', Consolas, monospace !important;
+    font-size: 16px !important;
+    color: #3b4151 !important;
+}
+
+#swagger-ui.api-platform .prop-type,
+.swagger-ui .prop-type {
+    color: #55a !important;
+    font-style: italic !important;
+}
+
+#swagger-ui.api-platform .prop-format,
+.swagger-ui .prop-format {
+    color: #6b7280 !important;
+    font-style: italic !important;
+}
+
+/* Schema property names and values */
+#swagger-ui.api-platform .model .property,
+.swagger-ui .model .property {
+    color: #3b4151 !important;
+}
+
+#swagger-ui.api-platform .model .property.primitive,
+.swagger-ui .model .property.primitive {
+    color: #666 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   AUTHORIZATION MODAL  – Petstore simple clean modal
+   ═══════════════════════════════════════════════════════════════════════════ */
+#swagger-ui.api-platform .dialog-ux .modal-ux {
+    border-radius: var(--radius) !important;
+    box-shadow: 0 10px 30px 0 rgba(0,0,0,.2) !important;
+    border: 1px solid rgba(59,65,81,.2) !important;
+    overflow: hidden !important;
+    max-width: 650px !important;
+    width: 100% !important;
+}
+
+#swagger-ui.api-platform .dialog-ux .modal-ux-header {
+    background: var(--sw-surface) !important;
+    border-bottom: 1px solid rgba(59,65,81,.2) !important;
+    padding: 12px 20px !important;
+}
+
+#swagger-ui.api-platform .dialog-ux .modal-ux-header h3 {
+    font-family: 'Titillium Web', 'Open Sans', sans-serif;
+    color: var(--sw-text) !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+}
+
+#swagger-ui.api-platform .dialog-ux .modal-ux-header .close-modal {
+    color: var(--sw-text) !important;
+    opacity: 0.7 !important;
+    transition: opacity .15s !important;
+}
+
+#swagger-ui.api-platform .dialog-ux .modal-ux-header .close-modal:hover {
+    opacity: 1 !important;
+}
+
+#swagger-ui.api-platform .dialog-ux .modal-ux-content {
+    padding: 20px !important;
+}
+
+#swagger-ui.api-platform .dialog-ux .modal-ux-content h4 {
+    font-family: 'Titillium Web', 'Open Sans', sans-serif;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    color: var(--sw-text) !important;
+    margin: 5px 0 10px !important;
+    text-transform: none !important;
+}
+
+#swagger-ui.api-platform .dialog-ux .modal-ux-content p {
+    font-size: 14px !important;
+    color: var(--sw-text) !important;
+    line-height: 1.5 !important;
+    margin: 0 0 10px !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MARKDOWN  – descriptions + plan-limits tables
+   ═══════════════════════════════════════════════════════════════════════════ */
+#swagger-ui.api-platform .markdown code,
+#swagger-ui.api-platform .renderedMarkdown code {
+    background: rgba(0,0,0,.05) !important;
+    color: var(--sw-text) !important;
+    border-radius: 3px !important;
+    padding: 2px 4px !important;
+    font-family: 'Source Code Pro', Consolas, monospace !important;
+    font-size: 92% !important;
+}
+
+#swagger-ui.api-platform .markdown a,
+#swagger-ui.api-platform .renderedMarkdown a {
+    color: var(--brand) !important;
+    text-decoration: none !important;
+}
+
+#swagger-ui.api-platform .markdown a:hover,
+#swagger-ui.api-platform .renderedMarkdown a:hover {
+    text-decoration: underline !important;
+}
+
+/* Plan-limits Markdown tables */
+#swagger-ui.api-platform .markdown table,
+#swagger-ui.api-platform .renderedMarkdown table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 14px !important;
+    margin: 14px 0 !important;
+    border: 1px solid rgba(59,65,81,.2) !important;
+    border-radius: var(--radius) !important;
+    overflow: hidden !important;
+}
+
+#swagger-ui.api-platform .markdown table th,
+#swagger-ui.api-platform .renderedMarkdown table th {
+    background: #f7f7f7 !important;
+    color: var(--sw-text) !important;
+    font-weight: 700 !important;
+    font-family: 'Titillium Web', 'Open Sans', sans-serif;
+    padding: 8px 14px !important;
+    text-align: left !important;
+    border-bottom: 2px solid rgba(59,65,81,.2) !important;
+    font-size: 12px !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+#swagger-ui.api-platform .markdown table td,
+#swagger-ui.api-platform .renderedMarkdown table td {
+    padding: 8px 14px !important;
+    border-bottom: 1px solid rgba(59,65,81,.1) !important;
+    color: var(--sw-text) !important;
+}
+
+#swagger-ui.api-platform .markdown table tr:last-child td,
+#swagger-ui.api-platform .renderedMarkdown table tr:last-child td {
+    border-bottom: none !important;
+}
+
+#swagger-ui.api-platform .markdown table tr:nth-child(even) td,
+#swagger-ui.api-platform .renderedMarkdown table tr:nth-child(even) td {
+    background: rgba(0,0,0,.02) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TRY IT OUT / CLEAR BUTTONS  – styled to match Execute/Cancel family
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* "Try it out" – subtle brand outline */
+#swagger-ui.api-platform .try-out__btn,
+.swagger-ui .try-out__btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 5px 16px !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    font-family: 'Titillium Web', 'Open Sans', sans-serif !important;
+    background: transparent !important;
+    border: 1px solid var(--brand) !important;
+    border-radius: var(--radius) !important;
+    color: var(--brand) !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+    transition: background .15s, border-color .15s, color .15s !important;
+}
+
+#swagger-ui.api-platform .try-out__btn:hover,
+.swagger-ui .try-out__btn:hover {
+    background: rgba(60,170,181,.1) !important;
+}
+
+/* "Try it out" active state (becomes "Cancel" for the try-out section) */
+#swagger-ui.api-platform .try-out__btn.cancel,
+.swagger-ui .try-out__btn.cancel {
+    border-color: #f93e3e !important;
+    color: #f93e3e !important;
+    background: transparent !important;
+}
+
+#swagger-ui.api-platform .try-out__btn.cancel:hover,
+.swagger-ui .try-out__btn.cancel:hover {
+    background: rgba(249,62,62,.08) !important;
+}
+
+/* "Clear" button (appears in responses area after Execute) */
+#swagger-ui.api-platform .btn-clear,
+.swagger-ui .btn-clear,
+#swagger-ui.api-platform .btn.btn-clear,
+.swagger-ui .btn.btn-clear {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 5px 16px !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    font-family: 'Titillium Web', 'Open Sans', sans-serif !important;
+    background: transparent !important;
+    border: 1px solid var(--sw-border) !important;
+    border-radius: var(--radius) !important;
+    color: var(--sw-muted) !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+    transition: background .15s, border-color .15s, color .15s !important;
+}
+
+#swagger-ui.api-platform .btn-clear:hover,
+.swagger-ui .btn-clear:hover {
+    border-color: #f93e3e !important;
+    color: #f93e3e !important;
+    background: rgba(249,62,62,.05) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   AUTHORIZATION MODAL BUTTONS  – Authorize, Logout, Done / Close
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* "Authorize" button inside the modal */
+#swagger-ui.api-platform .auth-wrapper .btn.authorize,
+#swagger-ui.api-platform .dialog-ux .btn.authorize,
+#swagger-ui.api-platform .dialog-ux .modal-btn.auth.authorize-button,
+.swagger-ui .dialog-ux .btn.authorize {
+    background: var(--brand) !important;
+    border-color: var(--brand) !important;
+    color: #fff !important;
+    padding: 8px 24px !important;
+    width: auto !important;
+    min-width: 110px !important;
+    max-width: 200px !important;
+}
+
+#swagger-ui.api-platform .auth-wrapper .btn.authorize:hover,
+#swagger-ui.api-platform .dialog-ux .btn.authorize:hover,
+.swagger-ui .dialog-ux .btn.authorize:hover {
+    background: var(--brand-dark) !important;
+    border-color: var(--brand-dark) !important;
+    color: #fff !important;
+    filter: none !important;
+}
+
+/* "Logout" button inside the modal */
+#swagger-ui.api-platform .dialog-ux .btn.btn-done,
+#swagger-ui.api-platform .dialog-ux button.btn-done,
+#swagger-ui.api-platform .auth-wrapper .btn-done,
+.swagger-ui .dialog-ux .btn.btn-done,
+#swagger-ui.api-platform .dialog-ux .modal-btn.auth.btn-done {
+    background: transparent !important;
+    border: 1px solid #f93e3e !important;
+    color: #f93e3e !important;
+    padding: 8px 24px !important;
+    width: auto !important;
+    min-width: 90px !important;
+    max-width: 200px !important;
+    box-shadow: none !important;
+}
+
+#swagger-ui.api-platform .dialog-ux .btn.btn-done:hover,
+.swagger-ui .dialog-ux .btn.btn-done:hover {
+    background: rgba(249,62,62,.08) !important;
+}
+
+/* "Close" (× in modal header) */
+#swagger-ui.api-platform .dialog-ux .modal-ux-header button,
+.swagger-ui .dialog-ux .modal-ux-header button {
+    background: transparent !important;
+    border: none !important;
+    color: var(--sw-text) !important;
+    box-shadow: none !important;
+    padding: 4px 8px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    font-size: 20px !important;
+    opacity: 0.6 !important;
+    cursor: pointer !important;
+    transition: opacity .15s !important;
+}
+
+#swagger-ui.api-platform .dialog-ux .modal-ux-header button:hover,
+.swagger-ui .dialog-ux .modal-ux-header button:hover {
+    opacity: 1 !important;
+    background: transparent !important;
+}
+
+/* Row of buttons at the bottom of each auth scheme section */
+#swagger-ui.api-platform .auth-btn-wrapper,
+.swagger-ui .auth-btn-wrapper {
+    display: flex !important;
+    gap: 10px !important;
+    flex-wrap: wrap !important;
+    margin-top: 16px !important;
+}
+
+#swagger-ui.api-platform .auth-btn-wrapper .btn,
+.swagger-ui .auth-btn-wrapper .btn {
+    width: auto !important;
+    min-width: 90px !important;
+    max-width: 220px !important;
+    flex: 0 0 auto !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LOCK ICON / AUTHORIZE SYMBOLS
+   ═══════════════════════════════════════════════════════════════════════════ */
+#swagger-ui.api-platform .authorization__btn {
+    opacity: 0.4 !important;
+    transition: opacity .15s !important;
+}
+
+#swagger-ui.api-platform .authorization__btn:hover {
+    opacity: 1 !important;
+}
+
+#swagger-ui.api-platform .authorization__btn.locked svg {
+    fill: #49cc90 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ERRORS & MISC
+   ═══════════════════════════════════════════════════════════════════════════ */
+#swagger-ui.api-platform .errors-wrapper {
+    border-radius: var(--radius) !important;
+    background: rgba(249,62,62,.06) !important;
+    border-color: rgba(249,62,62,.3) !important;
+    margin: 12px 0 !important;
+}
+
+#swagger-ui.api-platform .response-col_status {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+}
+
+#swagger-ui.api-platform .copy-to-clipboard {
+    border-radius: var(--radius) !important;
+}
+
+/* Loading spinner */
+#swagger-ui.api-platform .loading-container .loading::after {
+    border-top-color: var(--brand) !important;
+}
+
+/* Slim custom scrollbars */
+#swagger-ui.api-platform *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+#swagger-ui.api-platform *::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#swagger-ui.api-platform *::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,.18);
+    border-radius: 3px;
+}
+
+#swagger-ui.api-platform *::-webkit-scrollbar-thumb:hover {
+    background: rgba(0,0,0,.30);
+}
